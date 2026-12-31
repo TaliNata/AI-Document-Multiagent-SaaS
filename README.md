@@ -1,58 +1,62 @@
-
 # AI Document Multiagent SaaS
 
-A multi-tenant SaaS platform for document processing, analysis, and AI-powered interactions.
+A multi-tenant SaaS platform for intelligent document processing, analysis, and AI-powered interactions.
 
-The project is being rebuilt incrementally, starting with its backend foundation, authentication, database architecture, and tenant data isolation.
+The platform is designed to help organizations upload documents, extract information, analyze content, and interact with their documents through specialized AI agents.
 
-## Current Implementation
+## Core Features
 
 ### Backend
 
 - FastAPI application
 - Asynchronous SQLAlchemy
 - PostgreSQL database
-- Pydantic Settings for configuration
 - Alembic database migrations
+- Pydantic settings and validation
 
 ### Authentication & Security
 
-- User registration and login
 - JWT-based authentication
-- Password hashing with Argon2
+- Secure password hashing with Argon2
+- User registration and login
 - Protected API endpoints
-- Active user validation
-
-### Multi-Tenancy
-
-- Organization-based data ownership
-- Organization and user relationships
+- Tenant-aware authentication
 - PostgreSQL Row-Level Security (RLS)
-- Tenant context established from authenticated JWT claims
-- Database policies for tenant data isolation
+- Separate application and database administrator credentials
 
-### Database Models
+### Multi-Tenant Architecture
 
-The current database schema includes:
+- Organization-based data model
+- Organization and user relationships
+- Tenant context management
+- Database-level row access policies
+- Data separation between organizations
 
-- Organizations
-- Users
-- Documents
-- Conversations
-- Messages
-- Document chunks
-- Document entities
+### Document Processing Architecture
+
+The platform is designed around specialized agents:
+
+- **Chat Agent** — interacts with users and answers questions.
+- **Analyst Agent** — analyzes document content and extracts insights.
+- **Generator Agent** — generates structured content and documents.
+- **Search Agent** — retrieves relevant information using RAG.
 
 ## Technology Stack
 
-- Python 3.12
-- FastAPI
-- PostgreSQL
-- SQLAlchemy
-- Alembic
-- PyJWT
-- pwdlib (Argon2)
-- Pydantic Settings
+| Area | Technologies |
+| --- | --- |
+| Backend | Python, FastAPI |
+| Database | PostgreSQL |
+| ORM | SQLAlchemy |
+| Migrations | Alembic |
+| Authentication | JWT, Argon2 |
+| AI Orchestration | LangGraph, LangChain |
+| Vector Search | Qdrant |
+| Task Processing | Celery, Redis |
+| Frontend | React, TypeScript |
+| Infrastructure | Docker |
+
+*Technologies listed for the planned architecture are not necessarily integrated into the current application.*
 
 ## Project Structure
 
@@ -66,7 +70,7 @@ AI Document Multiagent SaaS/
 │   ├── schemas/
 │   └── core/
 ├── migrations/
-│   └── versions/
+├── showcase/
 ├── tests/
 ├── frontend/
 ├── infra/
@@ -78,7 +82,19 @@ AI Document Multiagent SaaS/
 └── README.md
 ```
 
-## Setup & Installation
+## API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| POST | `/auth/register` | Register a new organization and user |
+| POST | `/auth/login` | Authenticate and obtain an access token |
+| GET | `/auth/me` | Retrieve the current authenticated user |
+| GET | `/` | Application information |
+| GET | `/health` | Health check |
+
+Interactive API documentation is available through Swagger UI at `/docs`.
+
+## Getting Started
 
 ### 1. Clone the repository
 
@@ -87,18 +103,16 @@ git clone https://github.com/TaliNata/AI-Document-Multiagent-SaaS.git
 cd AI-Document-Multiagent-SaaS
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
-
-Windows PowerShell:
+Windows:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+venv\Scripts\activate
 ```
 
 ### 3. Install dependencies
@@ -109,21 +123,21 @@ pip install -r requirements.txt
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root.
-
-Configure the following variables:
+Create a `.env` file in the project root:
 
 ```env
 APP_NAME=AI Document Multiagent SaaS
 DEBUG=True
-DATABASE_URL=postgresql+asyncpg://...
-APP_DATABASE_URL=postgresql+asyncpg://...
-SECRET_KEY=your-secret-key
+DATABASE_URL=postgresql+asyncpg://postgres:YOUR_PASSWORD@localhost:5432/ai_document_saas
+APP_DATABASE_URL=postgresql+asyncpg://ai_app_user:YOUR_PASSWORD@localhost:5432/ai_document_saas
+SECRET_KEY=YOUR_SECRET_KEY
 ```
 
-Use your own PostgreSQL credentials and a securely generated secret key.
+### 5. Prepare the database
 
-### 5. Run database migrations
+Create the PostgreSQL database and application database role before running migrations. Configure the required database privileges.
+
+Apply migrations:
 
 ```bash
 alembic upgrade head
@@ -135,37 +149,28 @@ alembic upgrade head
 python -m uvicorn app.main:app --reload
 ```
 
-API documentation:
+Open the API documentation:
 
-<http://127.0.0.1:8000/docs>
-
-Health check:
-
-<http://127.0.0.1:8000/health>
+```text
+http://127.0.0.1:8000/docs
+```
 
 ## Development Roadmap
 
-The platform is being rebuilt in stages:
-
-- [x] Initial FastAPI application
-- [x] PostgreSQL database setup
-- [x] SQLAlchemy data models
-- [x] Initial Alembic migration
-- [x] User registration and authentication
-- [x] JWT-based access control
-- [x] Multi-tenant database architecture
-- [x] PostgreSQL Row-Level Security
+- [x] Backend foundation
+- [x] PostgreSQL integration
+- [x] Database models and migrations
+- [x] JWT authentication
+- [x] Password hashing
+- [x] Multi-tenant data model
+- [x] PostgreSQL Row-Level Security policies
 - [ ] Document upload and storage
-- [ ] Document parsing pipeline
-- [ ] Vector database integration
-- [ ] RAG-based document search
+- [ ] Document parsing and processing pipeline
+- [ ] Vector search and RAG
 - [ ] Multi-agent orchestration
-- [ ] AI-powered document analysis
-- [ ] Frontend integration
-- [ ] Automated testing
+- [ ] Frontend application
+- [ ] Automated testing and deployment
 
-## Project Status
+## Project Goal
 
-The backend foundation, authentication, and initial multi-tenant database architecture have been implemented.
-
-Document processing and AI agent functionality are planned for subsequent development stages.
+Build a secure, scalable, multi-tenant AI SaaS platform that combines document processing, intelligent search, and specialized AI agents into a unified application.
