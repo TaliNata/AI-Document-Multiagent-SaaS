@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+asyncpg
+pydantic-settings
+python-dotenv
+python-multipart
+alembic
+PyJWT[crypto]
+pwdlib[argon2]
+email-validator
