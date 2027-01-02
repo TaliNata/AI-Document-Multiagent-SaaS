@@ -19,3 +19,6 @@ infra/nginx/ssl/
 
 # Backups
 backups/
+
+# Uploaded documents
+uploads/
